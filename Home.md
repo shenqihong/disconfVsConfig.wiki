@@ -1,0 +1,6 @@
+记录disconf和spring cloud 加载配置，在spring启动流程中的不同，使得@ConditionalOnProperty注解对于disconf失效。（1，2，3为spring加载顺序）
+1.springcloud-config 使用Initializer,ConfigServicePropertySourceLocator 在refresh之前就进行加载。
+1.@ConditionalOnProperty-BeanDefinitionRegistryPostProcessor使用后置处理器的方式,调用invoke**BeanDefinitionRegistry**PostProcessors，ConfigurationClassPostProcessor 
+2.disconf-BeanFactoryPostProcessors使用后置处理器的方式,加载配置，由ReloadablePropertiesFactoryBean，getbean获取。
+
+
